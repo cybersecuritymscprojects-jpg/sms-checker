@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="GuardAI - Advanced Phishing and Scam Message Analyzer for Cyber Security Awareness">
+    <title>GuardAI | Cyber Scam Detection System</title>
+    
+    <link rel="stylesheet" href="style.css">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="app-wrapper">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-icon"></div>
+                <h1>Guard<span>AI</span></h1>
+            </div>
+            
+            <nav class="nav-menu">
+                <ul>
+                    <li class="nav-item active" data-module="analyzer-module">
+                        <span class="icon">🔍</span> Message Analyzer
+                    </li>
+                    <li class="nav-item" data-module="safety-score-module">
+                        <span class="icon">🛡️</span> Cyber Safety Score
+                    </li>
+                    <li class="nav-item" data-module="awareness-tips-module">
+                        <span class="icon">💡</span> Awareness Tips
+                    </li>
+                    <li class="nav-item" data-module="reporting-module">
+                        <span class="icon">🚩</span> Report Scam
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="sidebar-footer">
+                <p>System Status: <span class="status-online">Active</span></p>
+                <small>v1.2.0 Build 2026</small>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            
+            <section id="analyzer-module" class="content-module active">
+                <header class="module-header">
+                    <h2>Suspicious Message Analyzer</h2>
+                    <p>Analyze SMS, Emails, or WhatsApp messages for phishing indicators using heuristic patterns.</p>
+                </header>
+
+                <div class="glass-card analyzer-container">
+                    <div class="input-zone">
+                        <label for="message-input">Paste Suspicious Content Below:</label>
+                        <textarea id="message-input" placeholder="Example: Congratulations! You won a $50,000 lottery. Click here to claim: http://scam-link.com"></textarea>
+                        <div class="button-group">
+                            <button id="analyze-btn" class="btn-primary">Analyze Security Risk</button>
+                            <button id="clear-btn" class="btn-secondary">Clear Input</button>
+                        </div>
+                    </div>
+
+                    <div id="analysis-result" class="result-display hidden">
+                        <div class="result-grid">
+                            <div class="risk-gauge">
+                                <div class="gauge-header">
+                                    <span class="label">Total Risk Score</span>
+                                    <span id="risk-value" class="value">0%</span>
+                                </div>
+                                <div class="progress-track">
+                                    <div id="risk-bar" class="progress-fill"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="status-badge" id="safety-badge">
+                                <span id="status-text">NEUTRAL</span>
+                            </div>
+                        </div>
+
+                        <div id="alert-system" class="alert-container">
+                            </div>
+
+                        <div class="detected-flags">
+                            <h4>Detected Red Flags:</h4>
+                            <ul id="flag-list">
+                                </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="safety-score-module" class="content-module">
+                <header class="module-header">
+                    <h2>Personal Safety Assessment</h2>
+                    <p>Calculate your digital hygiene score by answering a few security-focused questions.</p>
+                </header>
+
+                <div class="glass-card quiz-container">
+                    <div id="quiz-step-container">
+                        </div>
+                    
+                    <div id="quiz-completion" class="hidden">
+                        <div class="score-circle">
+                            <span id="final-safety-score">0%</span>
+                        </div>
+                        <h3>Your Safety Level: <span id="safety-level-text">Moderate</span></h3>
+                        <p id="safety-feedback">Based on your answers, you are doing okay but there is room for improvement.</p>
+                        <button id="restart-quiz-btn" class="btn-secondary">Retake Assessment</button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="awareness-tips-module" class="content-module">
+                <header class="module-header">
+                    <h2>Security Awareness Library</h2>
+                    <p>Essential tips to protect yourself from modern social engineering attacks.</p>
+                </header>
+                
+                <div class="tips-grid">
+                    <div class="tip-card">
+                        <div class="tip-icon">🔐</div>
+                        <h3>Two-Factor Auth</h3>
+                        <p>Always enable 2FA on your primary accounts to prevent unauthorized access even if your password is stolen.</p>
+                    </div>
+                    <div class="tip-card">
+                        <div class="tip-icon">🔗</div>
+                        <h3>Check Before Clicking</h3>
+                        <p>Hover over links to see the actual destination URL. Look for subtle misspellings like 'g00gle.com'.</p>
+                    </div>
+                    <div class="tip-card">
+                        <div class="tip-icon">📱</div>
+                        <h3>OTP Secrecy</h3>
+                        <p>No legitimate bank or organization will ever ask for your OTP over a phone call or message.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="reporting-module" class="content-module">
+                <header class="module-header">
+                    <h2>Report a Scam</h2>
+                    <p>Help the community by reporting new scam patterns you've encountered.</p>
+                </header>
+                <div class="glass-card">
+                    <form id="report-form">
+                        <div class="form-group">
+                            <label>Scam Type</label>
+                            <select id="scam-type">
+                                <option value="phishing">Phishing Link</option>
+                                <option value="lottery">Lottery Scam</option>
+                                <option value="job">Job Fraud</option>
+                                <option value="impersonation">Impersonation</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Sender Details (Phone/Email)</label>
+                            <input type="text" placeholder="e.g., +44 789 000 111">
+                        </div>
+                        <button type="submit" class="btn-primary">Submit Report</button>
+                    </form>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
